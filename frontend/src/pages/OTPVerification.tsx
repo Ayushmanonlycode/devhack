@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, ForwardedRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { verifyOtp, sendOtp } from '../lib/api';
 
 interface KarmOTPVerificationProps {
@@ -16,6 +16,7 @@ const KarmOTPVerification: React.FC<KarmOTPVerificationProps> = ({ phoneNumber =
   const [resendTimer, setResendTimer] = useState<number>(30);
   const [canResend, setCanResend] = useState<boolean>(false);
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  const navigate = useNavigate();
 
   // Timer effect for resend OTP
   useEffect(() => {
@@ -100,7 +101,8 @@ const KarmOTPVerification: React.FC<KarmOTPVerificationProps> = ({ phoneNumber =
       }
       const result = await verifyOtp(currentPhone, otpString);
       if (result?.verified) {
-        alert('OTP verified successfully!');
+        // alert('OTP verified successfully!'); // Remove alert
+        navigate('/digilocker-verification', { state: { phoneNumber: currentPhone } });
       } else {
         setError(result?.error || 'Invalid OTP. Please try again.');
       }

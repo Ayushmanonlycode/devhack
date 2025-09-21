@@ -7,11 +7,13 @@ import { AnimatePresence } from 'framer-motion';
 import Login from './pages/Login';
 import OTPVerification from './pages/OTPVerification';
 import Welcome from './pages/Welcome';
+import DigiLockerVerification from './pages/DigiLockerVerification';
 
 const routesConfig = [
   { path: "/", component: Welcome },
   { path: "/login", component: Login },
   { path: "/otp-verification", component: OTPVerification },
+  { path: "/digilocker-verification", component: DigiLockerVerification },
 ];
 
 // AnimationLayout component uses useLocation which must be inside Router
